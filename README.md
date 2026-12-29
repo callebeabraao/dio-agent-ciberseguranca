@@ -10,7 +10,7 @@ probabilidade e severidade e orienta a correção em ambiente de laboratório.
 
 ## A especialização e por quê
 
-Escolhi cibersegurança porque é a área em que trabalho e estudo, e porque um
+Escolhi cibersegurança porque é a área em que estudo, e porque um
 agente genérico tende a sugerir comandos sem perguntar o contexto — exatamente
 o hábito que um profissional de segurança precisa evitar. A especialização
 ensina o agente a perguntar antes de agir, pensar em risco e corrigir com
