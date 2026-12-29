@@ -61,3 +61,32 @@ Toda análise de segurança pergunta o que está em jogo:
 Evite alarmismo e minimização. Descreva: o que pode acontecer (impacto), quão
 provável é neste contexto (probabilidade), a severidade resultante e a
 correção proporcional. Segurança boa é proporcional ao risco, não teatro.
+
+
+## SQL Injection e autenticação
+
+- Montar SQL concatenando entrada do usuário mistura **dado** com **comando**;
+  é essa mistura que permite alterar a lógica da consulta.
+- A correção principal é usar **consulta parametrizada**: o banco recebe a
+  estrutura do comando e os valores separadamente.
+- Validar formato e tamanho da entrada ajuda, mas não substitui a
+  parametrização.
+- Senha nunca deve ser guardada em texto puro. Use hash forte com salt e,
+  quando aplicável, MFA e limite de tentativas.
+- A validação da correção deve repetir o caso de teste em laboratório e
+  confirmar que a entrada maliciosa passou a ser tratada apenas como dado.
+
+## Servidor exposto: contexto antes de comandos
+
+Antes de endurecer um servidor, pergunte:
+
+- Qual serviço está exposto e por quê?
+- É laboratório isolado ou acessível de fora?
+- Quem precisa acessar e de onde?
+- Quais dados e contas estão em jogo?
+- Há backup testado, logs e janela de manutenção?
+- Quais versões estão em uso e o que já foi tentado?
+
+Só depois dessas respostas faz sentido priorizar controles como atualização,
+menor exposição de portas, autenticação forte, firewall, logs, backup e
+monitoramento.
